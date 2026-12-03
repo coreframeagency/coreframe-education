@@ -307,9 +307,12 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+.fsb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #333;background:transparent;color:var(--bg);font-weight:600;font-size:14px}
+.fsb:hover{border-color:var(--lime);color:var(--lime)}
+.fsb[hidden]{display:none}
 /* ---- mobile fixes (last, so they win) ---- */
 .ts{display:none}
-@media(max-width:700px){.tl{display:none}.ts{display:inline}.tab{white-space:nowrap}}
+@media(max-width:700px){.fsb span{display:none}.fsb{padding:0 12px;order:1;margin-left:auto;min-height:36px}.tabs{order:2}.tl{display:none}.ts{display:inline}.tab{white-space:nowrap}}
 @media(max-width:900px){
  .demo{grid-template-columns:1fr}
  .dsteps{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory}
@@ -347,6 +350,7 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 <button class="tab" role="tab" id="t-ielts" aria-controls="ielts" aria-selected="true" data-v="ielts"><span class="tl">IELTS / General English</span><span class="ts">IELTS / English</span></button>
 <button class="tab" role="tab" id="t-markly" aria-controls="markly" aria-selected="false" data-v="markly"><span class="tl">Cambridge &amp; Edexcel</span><span class="ts">Cambridge / Edexcel</span></button>
 </nav>
+<button type="button" class="fsb" id="fsb" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="fsi" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
 <a class="call" href="https://coreframe.agency" target="_blank" rel="noopener" style="color:var(--bg);text-decoration:none;font-weight:600">coreframe.agency ↗</a><div class="call">072 154 2069</div>
 </div></header>
 
@@ -737,6 +741,16 @@ const act={
  reset:()=>{seed();pinned=ann=false;$('#pinbox').hidden=true;$('#mbi').classList.remove('lock');$('#mbi span').textContent='Message the class…';$$('#mbtools [aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'))}};
 $$('#mbtools .tool').forEach(b=>b.addEventListener('click',()=>act[b.dataset.t](b)));
 }
+
+
+/* full screen */
+{const b=$('#fsb'),d=document,de=d.documentElement;
+ const can=!!(de.requestFullscreen||de.webkitRequestFullscreen)&&(d.fullscreenEnabled||d.webkitFullscreenEnabled);
+ if(!can){b.hidden=true}else{
+ const on=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
+ const upd=()=>{const f=on();b.querySelector('span').textContent=f?'Exit full screen':'Full screen';b.setAttribute('aria-label',f?'Exit full screen':'Full screen');$('#fsi').setAttribute('d',f?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')};
+ b.addEventListener('click',async()=>{try{if(on()){await (d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{await (de.requestFullscreen||de.webkitRequestFullscreen).call(de)}}catch(e){b.hidden=true}});
+ d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);}}
 
 /* photo scroller */
 $$('[data-sc]').forEach(b=>b.addEventListener('click',()=>$('#shots').scrollBy({left:+b.dataset.sc*400,behavior:'smooth'})));
