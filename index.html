@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COREFRAME Education Systems</title>
+<meta name="description" content="Two tested learning and exam systems from COREFRAME: an IELTS / General English exam platform with instant and AI marking, and Markly for Cambridge and Edexcel students with visual lessons.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Share preview (WhatsApp, Facebook, LinkedIn, X). Change SITE_URL to your live link. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="COREFRAME Education Systems — tested with real classes">
+<meta property="og:description" content="IELTS / General English exam platform and Markly for Cambridge & Edexcel. Instant marking, AI feedback, visual lessons.">
+<meta property="og:image" content="SITE_URL/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="SITE_URL/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="SITE_URL/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: operational, direct — a studio showing two working systems.
+   IDEA: the printed v10 sales pack, now live — every mock can be clicked.
+   PICTURE: the products themselves: a running exam result, a visual lesson that steps.
+   COLOUR and TYPE: COREFRAME black #0B0B0B, warm white #F5F3EB, lime #A6FF00 signal; Markly screens in teal. Space Grotesk + Inter.
+   LAYOUT: sticky tab bar, then problem → solution → proof → offer per proposal. */
+:root{color-scheme:light;--bg:#F5F3EB;--ink:#0B0B0B;--mut:#4a4842;--line:#D8D4C6;--card:#fff;--lime:#A6FF00;--teal:#245E55;--tealL:#D6E6E2;--amber:#B45309}
+*{box-sizing:border-box;min-width:0;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.gs{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,64px);text-wrap:balance}
+h2{font-size:clamp(28px,4vw,44px);text-wrap:balance}
+h3{font-size:20px}
+p{margin:0}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .mut{color:#C9C5B8}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.lbl{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:12px}
+.dark .lbl{color:#C9C5B8}
+.dot{color:var(--lime)}
+.light .dot{background:var(--ink);padding:0 2px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}}
+@media(max-width:600px){.g2,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.dark .card{background:#151515;border-color:#262626}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--lime);color:var(--ink)}
+.btn{min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink)}
+.dark .btn{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.stat{border-top:1px solid currentColor;padding-top:16px}
+.stat b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;line-height:1}
+.stat span{font-size:14px}
+
+/* guide strip */
+.guide{background:#1a1a1a;color:#C9C5B8;font-size:14px;padding:10px max(5vw,16px)}
+.guide .in{max-width:1180px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg)}
+.top .in{display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);max-width:none;min-height:64px;flex-wrap:wrap}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.tabs{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #333;background:transparent;color:var(--bg);font-weight:600;font-size:15px}
+.tab[aria-selected=true]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.call{font-weight:700;white-space:nowrap}
+@media(max-width:600px){.call{display:none}.tabs{margin-left:0;width:100%;padding-bottom:12px}.tab{flex:1}}
+.view[hidden]{display:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.hero .lead{font-size:18px;max-width:520px;margin:24px 0 32px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+
+/* problem/solution flip */
+.psg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.psg{grid-template-columns:1fr}}
+.ps{color:var(--ink);position:relative;height:400px;perspective:1400px;border:0;background:none;padding:0;text-align:left;color:inherit;width:100%}
+.ps .f{position:absolute;inset:0;border-radius:16px;padding:28px;backface-visibility:hidden;transition:transform .6s;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.ps .fr{background:var(--card);border:1px solid var(--line)}
+.ps .fr .art{flex:1;border-radius:10px;background:#EFECE2;display:flex;align-items:center;justify-content:center;min-height:0}
+.ps .fr .art svg{width:min(70%,240px);height:auto;max-height:100%}
+.ps .bk{background:var(--ink);color:var(--bg);transform:rotateY(180deg)}
+.ps.on .fr{transform:rotateY(-180deg)}.ps.on .bk{transform:rotateY(0)}
+.ps h3{font-size:clamp(22px,2.4vw,28px)}
+.ps .hint{font-size:14px;font-weight:700}
+.ps .fr .hint{color:var(--ink);background:var(--lime);align-self:flex-start;padding:6px 12px;border-radius:999px}
+.ps .bk .hint{color:var(--lime)}
+.ps s{color:#8C887C;font-size:14px}
+.ps .vis{flex:1;min-height:0;border-radius:10px;overflow:hidden;background:#fff;color:#111}
+.ps .vis img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.ps .vis .pad{padding:14px;font-size:13px}
+.ps:hover .fr{border-color:var(--ink)}
+/* screen mock */
+.win{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.18);border:1px solid #e5e2d8;color:#111}
+.wbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#EEEBE2;font-size:13px;color:#555}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#cfcabb;display:inline-block}
+.wbody{padding:20px}
+.ans{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;font-size:14px;border:1px solid #eee;margin-top:8px}
+.ok{background:#ECFDF5;border-color:#A7F3D0}.no{background:#FEF2F2;border-color:#FECACA}
+.exp{font-size:13px;color:#333;margin-top:6px;display:none}
+.ans.open .exp{display:block}
+.xbtn{color:#111;margin-left:auto;font-size:13px;font-weight:600;border:1px solid #ddd;background:#fff;border-radius:6px;min-height:32px;padding:0 10px}
+.crit{display:grid;grid-template-columns:120px minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.track{height:10px;border-radius:5px;background:#eee;overflow:hidden}
+.track div{height:100%;background:var(--ink);border-radius:5px;transition:width .8s}
+
+/* photos */
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.shots figure{flex:0 0 min(78vw,420px);margin:0;scroll-snap-align:start}
+.shots img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%;filter:grayscale(1)}
+.shots figcaption{font-size:13px;margin-top:8px}
+.rgal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.rgal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rgal button{border:1px solid #262626;background:#151515;border-radius:8px;padding:8px;height:200px}
+.rgal img{width:100%;height:100%;object-fit:contain}
+dialog{border:0;border-radius:12px;padding:16px;max-width:min(92vw,720px);background:var(--bg)}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog img{max-height:78vh;margin:0 auto}
+
+/* table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th button{border:0;background:none;font-weight:700;padding:0;min-height:32px;color:inherit}
+tr.hi td{background:#F2FFD9}
+tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{color:var(--ink);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* pricing */
+.pk{position:relative;min-height:340px;justify-content:flex-start;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.pk .mut{color:var(--mut)}
+.pk .rows{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.pk .rows div{display:flex;justify-content:space-between;font-size:15px}
+.pk .rows b{white-space:nowrap}
+.pk .step button{background:#fff;color:var(--ink);border-color:var(--line)}
+[hidden]{display:none!important}
+.pk[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--lime)}
+.pk .p{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;white-space:nowrap}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc div{border-top:1px solid #333;padding-top:12px}
+.calc b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3vw,32px);white-space:nowrap}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:44px;height:44px;border-radius:8px;border:1px solid #444;background:#1a1a1a;color:var(--bg);font-size:20px}
+.blur{filter:blur(8px);user-select:none}
+
+
+/* live demo: rebuilt real interface */
+.demo{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.demo{grid-template-columns:1fr}.dsteps{display:flex;overflow-x:auto;gap:8px}.dstep{flex:0 0 200px}}
+.dsteps{display:grid;gap:8px}
+.dstep{text-align:left;border:1px solid #2a2a2a;background:#141414;color:var(--bg);border-radius:12px;padding:14px 16px;position:relative;overflow:hidden;min-height:44px}
+.dstep b{display:block;font-family:'Space Grotesk',sans-serif;font-size:17px}
+.dstep span{font-size:13px;color:#B9B5A8}
+.dstep[aria-selected=true]{border-color:var(--lime);background:#1b1f12}
+.dstep i{position:absolute;left:0;bottom:0;height:3px;background:var(--lime);width:0}
+.dwin{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.dbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#EEF1F6}
+.dbar>i{width:10px;height:10px;border-radius:50%;background:#cfd5df}
+.durl{flex:1;margin-left:8px;background:#fff;border-radius:6px;padding:4px 12px;font-size:13px;color:#4b5563}
+.dplay{border:0;background:#0B0B0B;color:#fff;border-radius:6px;width:32px;height:28px;font-size:11px}
+.rs{--b:#0056D2;--nv:#0B2A5B;--g:#2E7D32;--r:#D32F2F;--bg2:#F1F6FE;font-family:'Source Sans 3','Source Sans Pro',Arial,sans-serif;color:#0F1114;background:var(--bg2);height:560px;overflow:hidden;position:relative;font-size:15px}
+.rs .nav{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 20px;border-bottom:1px solid #e6ebf3}
+.rs .nav b{color:var(--b);font-size:17px}.rs .lg{width:26px;height:26px;border-radius:7px;background:var(--b);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rs .msg{margin-left:auto;background:#3b5bdb;color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:13px}
+.rs .av{width:28px;height:28px;border-radius:50%;background:var(--nv);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.rs .pg{padding:16px 20px;display:grid;gap:12px}
+.rs .cd{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:14px 16px}
+.rs .ey{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--b);text-transform:uppercase}
+.rs h4{margin:2px 0 10px;font-size:17px;color:var(--nv)}
+.rs .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rs .st{border:1px solid #e3e9f2;border-radius:10px;padding:10px;background:#F8FAFF;opacity:.35;transition:opacity .4s,transform .4s;transform:translateY(6px)}
+.rs .st.on{opacity:1;transform:none}
+.rs .st small{display:block;font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase}
+.rs .st strong{display:block;font-size:13px}
+.rs .st em{display:block;font-style:normal;font-size:26px;font-weight:700;margin:4px 0}
+.rs .bar{height:5px;border-radius:3px;background:#e5eaf2;overflow:hidden}.rs .bar div{height:100%;width:0;background:var(--b);transition:width .9s}
+.rs .up{display:inline-block;font-size:11px;font-weight:700;color:var(--g);background:#E8F5E9;border-radius:999px;padding:1px 7px;margin-top:6px}
+.rs .hero{background:linear-gradient(135deg,#E6EEFC,#F4F7FD);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:16px;align-items:center}
+.rs .bandc{background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 10px rgba(0,40,120,.08)}
+.rs .bandc em{display:block;font-style:normal;font-size:52px;font-weight:700;color:var(--b);line-height:1.1}
+.rs .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rs .sk{background:#fff;border:1px solid #e3e9f2;border-radius:10px;padding:10px;font-size:13px}
+.rs .sk svg{width:100%;height:34px;display:block}
+.rs .sk path{stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.2s}
+.rs .sk.on path{stroke-dashoffset:0}
+/* test screen */
+.rs .tbar{background:var(--nv);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;font-size:13px}
+.rs .tim{background:#0b1220;border-radius:6px;padding:4px 10px;font-weight:700;font-variant-numeric:tabular-nums}
+.rs .split{display:grid;grid-template-columns:1.1fr 1fr;height:calc(100% - 41px)}
+.rs .psg{background:#fff;padding:16px 18px;font-family:Georgia,serif;font-size:13px;line-height:1.7;color:#222;overflow:hidden;border-right:1px solid #e3e9f2}
+.rs .psg mark{background:#FFF3B0;transition:background .4s}
+.rs .qs{padding:14px 16px;overflow:hidden}
+.rs .navq{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.rs .navq span{width:22px;height:22px;border-radius:5px;border:1px solid #c9d4e5;font-size:11px;display:flex;align-items:center;justify-content:center;background:#fff;transition:background .3s,color .3s}
+.rs .navq span.d{background:var(--b);color:#fff;border-color:var(--b)}
+.rs .q{background:#fff;border:1px solid #e3e9f2;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.rs .opt{display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid #e3e9f2;border-radius:7px;margin-top:5px;transition:all .3s}
+.rs .opt i{width:13px;height:13px;border-radius:50%;border:2px solid #9aa7bd;display:inline-block}
+.rs .opt.sel{border-color:var(--b);background:#EAF1FD}.rs .opt.sel i{border-color:var(--b);background:radial-gradient(var(--b) 40%,#fff 45%)}
+.rs .cur{position:absolute;width:18px;height:18px;pointer-events:none;transition:left .6s,top .6s;z-index:5;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+/* results */
+.rs .rhead{background:linear-gradient(120deg,#012a66,#0056D2);color:#fff;text-align:center;padding:22px 20px 56px}
+.rs .rhead small{font-size:10px;letter-spacing:.12em;opacity:.75;font-weight:700}
+.rs .rhead b{display:block;font-size:24px;margin:4px 0}
+.rs .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:-40px 20px 0}
+.rs .stt{background:#fff;border-radius:12px;text-align:center;padding:12px 6px;box-shadow:0 4px 14px rgba(0,40,120,.08)}
+.rs .stt em{display:block;font-style:normal;font-size:24px;font-weight:700}
+.rs .stt span{font-size:11px;color:#6b7280}
+.rs .brk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rs .bk{background:#F8FAFF;border:1px solid #e3e9f2;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600;color:var(--nv)}
+.rs .bk div{display:flex;justify-content:space-between}
+.rs .ar{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:13px;padding:7px 0;border-bottom:1px solid #eef2f7}
+.rs .ok{color:var(--g);font-weight:700}.rs .no{color:var(--r);font-weight:700}
+.rs .ai{background:#F5F0FF;border:1px solid #E2D6FB;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#3b2a66;margin-top:6px;min-height:20px}
+.rs .aib{font-size:12px;font-weight:700;color:#6D28D9;background:#F5F0FF;border:1px solid #E2D6FB;border-radius:6px;padding:3px 8px;transition:transform .2s}
+.rs .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:-40px 20px 0}
+.rs .crit{display:grid;grid-template-columns:150px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.rs .crit .bar div{background:var(--g)}
+.rs .tg{display:flex;gap:6px;margin-bottom:8px}.rs .tg span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;background:#EEF2F8;color:#475569;transition:all .3s}.rs .tg span.on{background:var(--b);color:#fff}
+@media(max-width:700px){.rs{height:620px}.rs .split{grid-template-columns:1fr}.rs .psg{display:none}.rs .hero{grid-template-columns:1fr}.rs .skills,.rs .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rs .brk{grid-template-columns:1fr}.rs .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* message board */
+.mb{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+@media(max-width:900px){.mb{grid-template-columns:1fr}}
+.mbw{height:auto;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.12);border:1px solid #e3e9f2}
+.mbg{display:grid;grid-template-columns:230px minmax(0,1fr);height:470px;background:#fff}
+@media(max-width:700px){.mbg{grid-template-columns:1fr}.mbs{display:none}}
+.mbs{border-right:1px solid #e6ebf3;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.mbt{display:flex;gap:4px;flex-wrap:wrap}.mbt span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:#F1F5F9}.mbt span.on{background:#E0EAFF;color:#0056D2}
+.grp{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px;border-radius:10px;font-size:13px}
+.grp.on{background:#EEF4FF}.grp small{display:block;color:#6b7280;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gi{width:34px;height:34px;border-radius:10px;background:#0056D2;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.grp i{font-style:normal;background:#D32F2F;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.pinbox{margin-top:auto;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px;font-size:12px}
+.mbc{display:flex;flex-direction:column;min-height:0;background:#F6F8FC}
+.mbh{background:#fff;padding:10px 16px;border-bottom:1px solid #e6ebf3}.mbh small{display:block;color:#6b7280;font-size:12px}
+.mbm{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.mg{max-width:86%;background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:9px 12px;font-size:13.5px;animation:pop .35s ease}
+.mg.t{border-left:3px solid #0056D2}.mg.s{align-self:flex-end;background:#E8F0FE;border-color:#cfe0fb}
+.mg small{display:block;font-size:11px;font-weight:700;color:#6b7280;margin-bottom:2px}
+.mg .tag{display:inline-block;font-size:11px;font-weight:700;background:#0056D2;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px}
+.mg .trk{display:flex;gap:8px;margin-top:8px;font-size:12px}.mg .trk span{background:#F1F5F9;border-radius:6px;padding:3px 8px}
+.mg .trk b{font-variant-numeric:tabular-nums}
+.mg .q{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed #e3e9f2;font-size:13px}
+.mg .gd{color:#2E7D32;font-weight:700}.mg .rd{color:#B45309;font-weight:700}
+.mg.pin{box-shadow:0 0 0 2px #FDE68A}
+.mbi{display:flex;justify-content:space-between;align-items:center;margin:10px 16px 14px;background:#fff;border:1px solid #e3e9f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;color:#94a3b8}
+.mbi b{background:#0056D2;color:#fff;border-radius:999px;padding:5px 14px;font-size:12px}
+.mbi.lock{background:#F1F5F9}.mbi.lock b{background:#94a3b8}
+.mbtools{display:grid;gap:8px}
+.tool{text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 14px;min-height:44px;transition:transform .15s,border-color .15s}
+.tool:hover{border-color:var(--ink);transform:translateX(2px)}
+.tool b{display:block;font-size:15px}.tool span{font-size:13px;color:var(--mut)}
+.tool[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tool[aria-pressed=true] span{color:#C9C5B8}
+.tool.ghost{background:transparent;border-style:dashed}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Markly */
+.mk .wbar{background:var(--teal);color:#fff}
+.mk .wbar i{background:rgba(255,255,255,.4)}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
+.ltab{min-height:38px;padding:0 12px;border-radius:8px;border:0;background:#F3F4F6;font-size:14px;font-weight:600;color:#111}
+.ltab[aria-selected=true]{background:var(--teal);color:#fff}
+.pane{min-height:360px}
+.opt{display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;margin:6px 0;border-radius:8px;border:1px solid #e5e7eb;background:#fff;font-size:15px;color:#111}
+.opt.ok{border-color:#10B981}.opt.no{border-color:#EF4444}
+.tim{display:flex;align-items:center;gap:6px;font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+.tim i{width:10px;height:10px;border-radius:50%;display:inline-block;background:#16A34A}
+.blank{font:inherit;font-size:16px;border:0;border-bottom:2px solid var(--teal);width:140px;padding:2px 4px;background:#EAE4DA}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:14px;display:none}
+.fb.show{display:block}
+.fc{height:220px;perspective:1000px;border:0;background:none;padding:0;width:100%}
+.fc .f{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:24px;text-align:center;backface-visibility:hidden;transition:transform .5s}
+.fc .f1{background:var(--teal);color:#fff}.fc .f2{background:#fff;border:2px solid var(--teal);color:#111;transform:rotateY(180deg)}
+.fc.on .f1{transform:rotateY(-180deg)}.fc.on .f2{transform:rotateY(0)}
+.vl{background:#EAE4DA;border-radius:12px;padding:16px}
+.vl svg{width:100%;height:auto;display:block}
+.vdots{display:flex;gap:6px}.vdots i{width:24px;height:6px;border-radius:3px;background:#9ED6DF}.vdots i.on{background:var(--teal)}
+.prog{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px;margin:10px 0}
+.prog .track div{background:var(--teal)}
+.qt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.qt div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;font-weight:600;font-size:14px}
+.qt small{display:block;font-size:12px;font-weight:700;margin-bottom:2px}
+.cov td,.cov th{text-align:center}
+.live{background:var(--lime);font-weight:700;border-radius:4px;padding:2px 8px;white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.dark .note{color:#B9B5A8}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<a href="https://coreframe.agency" target="_blank" rel="noopener" aria-label="COREFRAME website"><img src="brand/logo-white.png" alt="coreframe." style="height:22px;width:auto"></a>
+<nav class="tabs" role="tablist">
+<button class="tab" role="tab" id="t-ielts" aria-controls="ielts" aria-selected="true" data-v="ielts">IELTS / General English</button>
+<button class="tab" role="tab" id="t-markly" aria-controls="markly" aria-selected="false" data-v="markly">Cambridge &amp; Edexcel</button>
+</nav>
+<a class="call" href="https://coreframe.agency" target="_blank" rel="noopener" style="color:var(--bg);text-decoration:none;font-weight:600">coreframe.agency ↗</a><div class="call">072 154 2069</div>
+</div></header>
+
+<div class="guide"><div class="in">Two proposals on one page: pick a tab above. Everything with a green button or a card can be tapped, so try it like a real system.</div></div>
+<main>
+<!-- ================= IELTS ================= -->
+<section class="view" id="ielts" role="tabpanel" aria-labelledby="t-ielts">
+
+<div class="band"><div class="in hero">
+<div>
+<span class="pill">Tested with real classes</span>
+<h1 style="margin-top:20px">Computer-based exams. Instant marking. Real results<span class="dot">.</span></h1>
+<p class="lead mut">A tested learning and exam platform, set up under your institute's name and run by us.</p>
+<div class="stats">
+<div class="stat"><b data-count="1500" data-suf="+">1,500+</b><span class="mut">Tests completed by students</span></div>
+<div class="stat"><b data-count="530">530</b><span class="mut">Writing and speaking tasks AI-marked</span></div>
+<div class="stat"><b>Apr 2026</b><span class="mut">Live with real students since</span></div>
+</div>
+</div>
+<figure style="margin:0"><img src="img/lab.jpg" alt="A full class sitting a timed writing test on the system" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="small mut" style="margin-top:8px">A full class sitting a timed writing test on the system.</figcaption></figure>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="in">
+<div class="lbl">The problem — tap a card to see the fix</div>
+<h2 style="margin-bottom:32px">Exam prep on paper doesn't scale.</h2>
+<div class="psg" id="psg"></div>
+</div></div>
+
+<div class="band dark"><div class="in">
+<div class="lbl">See it working</div>
+<h2 style="margin-bottom:24px">One system for every test, mark and band<span class="dot">.</span></h2>
+<div class="demo">
+<div class="dsteps" id="dsteps" role="tablist"></div>
+<div class="dwin">
+<div class="dbar"><i></i><i></i><i></i><span class="durl" id="durl">yourinstitute.lk</span><button type="button" class="dplay" id="dplay" aria-label="Pause tour">❚❚</button></div>
+<div class="rs" id="rs"></div>
+</div>
+</div>
+<p class="note">The real interface, rebuilt with sample student data. Plays on its own; tap a step to jump.</p>
+</div></div>
+
+<div class="band"><div class="in">
+<div class="lbl">Class message board</div>
+<h2 style="margin-bottom:8px">The whole class in one chat<span class="dot">.</span></h2>
+<p class="mut" style="margin-bottom:24px">Try the teacher tools on the right.</p>
+<div class="mb">
+<div class="mbw rs">
+<div class="nav"><span class="lg">YI</span><b>Your Institute</b><span class="msg">Messages</span><span class="av">T</span></div>
+<div class="mbg">
+<aside class="mbs"><b style="font-size:18px">Chats</b><div class="mbt"><span class="on">Chats</span><span>My tasks</span><span>Pinned</span><span>Notes</span></div>
+<div class="grp on"><span class="gi">B3</span><div><b>IELTS Batch 3</b><small id="gl">Teacher: New task posted</small></div><i id="gb">2</i></div>
+<div class="grp"><span class="gi" style="background:#7C3AED">AN</span><div><b>Announcements</b><small>Only teachers post</small></div></div>
+<div class="grp"><span class="gi" style="background:#2E7D32">WS</span><div><b>Writing Clinic</b><small>Essay feedback</small></div></div>
+<div class="pinbox" id="pinbox" hidden><small style="font-weight:700;color:#6b7280">PINNED</small><div id="pinned"></div></div>
+</aside>
+<section class="mbc"><div class="mbh"><b>IELTS Batch 3</b><small>12 students · code K7Q2XP</small></div>
+<div class="mbm" id="mbm"></div>
+<div class="mbi" id="mbi"><span>Message the class…</span><b>Send</b></div></section>
+</div></div>
+<div class="mbtools" id="mbtools">
+<button type="button" class="tool" data-t="task"><b>Post a task</b><span>See who saw, opened and finished it</span></button>
+<button type="button" class="tool" data-t="qs"><b>Send a question set</b><span>Marked automatically</span></button>
+<button type="button" class="tool" data-t="check"><b>Check a written answer</b><span>Good or Redo, score and feedback</span></button>
+<button type="button" class="tool" data-t="media"><b>Share a paper or audio</b><span>Photos, PDFs, audio, lessons</span></button>
+<button type="button" class="tool" data-t="pin"><b>Pin a message</b><span>Keeps it at the top</span></button>
+<button type="button" class="tool" data-t="ann" aria-pressed="false"><b>Teachers-only mode</b><span>Turns a group into announcements</span></button>
+<button type="button" class="tool ghost" data-t="reset"><b>Reset demo</b></button>
+</div>
+</div>
+<p class="note">The real class chat, rebuilt with sample messages. Students join with a 6-character code.</p>
+</div></div>
+
+<div class="band dark"><div class="in">
+<div class="lbl">Exam day, controlled by the teacher</div>
+<h2 style="margin-bottom:24px">Open it, run it, release results when you're ready.</h2>
+<div class="chips" id="exs"></div>
+<div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center" id="exc"></div>
+<p class="note">Class exams stay locked until a teacher opens them. Results can be held until the teacher releases them.</p>
+</div></div>
+
+<div class="band"><div class="in">
+<div class="lbl">Everything inside</div>
+<h2 style="margin-bottom:24px">One system for students, teachers and admin.</h2>
+<div class="chips" id="rls"></div>
+<div class="grid g3" id="rlg"></div>
+<div class="card" style="margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center;border-color:var(--ink)">
+<div><span class="pill">Also built in</span><h3 style="margin-top:12px;font-size:26px">General English course</h3></div>
+<div class="mut">A second course in the same system, scored out of 100 with CEFR-style levels instead of IELTS bands. Its own placement, dashboard, lessons, listening practice, Everyday English and spelling games.</div>
+</div>
+</div></div>
+
+<div class="band"><div class="in">
+<div class="lbl">Tested in real classrooms</div>
+<h2 style="margin-bottom:24px">Not a demo. Whole classes sit timed exams on it.</h2>
+<div class="shots" id="shots" tabindex="0" aria-label="Class photos">
+<figure><img src="img/class.jpg" alt="Teacher-led class session"><figcaption>Teacher-led class session</figcaption></figure>
+<figure><img src="img/reading.jpg" alt="Student on a reading test"><figcaption>Reading test</figcaption></figure>
+<figure><img src="img/focus.jpg" alt="Student focused on a timed test"><figcaption>Timed practice</figcaption></figure>
+<figure><img src="img/writing.jpg" alt="Student writing a task on the system"><figcaption>Writing task</figcaption></figure>
+</div>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost" type="button" data-sc="-1" aria-label="Previous photo">←</button><button class="btn ghost" type="button" data-sc="1" aria-label="Next photo">→</button></div>
+<div class="grid g4" style="margin-top:48px">
+<div class="stat"><b>1,500+</b><span class="mut">Tests completed on the system</span></div>
+<div class="stat"><b>530</b><span class="mut">Writing and speaking tasks AI-marked</span></div>
+<div class="stat"><b>20</b><span class="mut">Students starting a test at once</span></div>
+<div class="stat"><b>Apr 2026</b><span class="mut">Live with real students since</span></div>
+</div>
+</div></div>
+
+<div class="band dark"><div class="in">
+<div class="lbl">Then they sat the real IELTS</div>
+<h2 style="margin-bottom:32px">Official results · British Council Colombo · Jun–Jul 2026</h2>
+<div class="grid g4" style="margin-bottom:32px">
+<div class="stat"><b>5</b><span class="mut">Students sat IELTS Academic</span></div>
+<div class="stat"><b>5.5</b><span class="mut">Average overall band</span></div>
+<div class="stat"><b style="color:var(--lime)">7.0</b><span class="mut">Highest overall band</span></div>
+<div class="stat"><b>~40</b><span class="mut">Papers each before the exam</span></div>
+</div>
+<div class="rgal" id="rgal"></div>
+<p class="note">Official British Council result pages. Names and reference numbers hidden. Tap to enlarge.</p>
+</div></div>
+
+<div class="band"><div class="in">
+<div class="lbl">Live batch report</div>
+<h2 style="margin-bottom:12px">One class, one exam, every part marked.</h2>
+<p class="mut" style="margin-bottom:24px;max-width:640px">A class that started on 2 November 2026, three weeks in. Mock exam on 21 November 2026. Sort by any skill.</p>
+<div class="chips" id="sortc"></div>
+<div class="scroll card" style="padding:8px 16px"><table id="bt"><thead><tr><th>Student</th><th>Listening</th><th>Reading</th><th>Writing</th><th>Overall</th></tr></thead><tbody></tbody><tfoot><tr><td>Class average</td><td>6.0</td><td>6.5</td><td>4.0</td><td>5.5</td></tr></tfoot></table></div>
+<div class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="pill">Insight</span><span>Writing is the weak skill, so class time goes there. Visible the day after the exam.</span></div>
+<p class="note">Highlighted rows: band 6.5 or above. Mock-exam bands from the system, not official IELTS results. Names hidden.</p>
+</div></div>
+
+<div class="band dark" id="prices"><div class="in">
+<div class="lbl">Packages</div>
+<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:32px">
+<h2>Your own system, under your name.</h2>
+<button class="btn" type="button" id="pt" aria-pressed="false">Show prices</button>
+</div>
+<div class="grid g3" id="pks"></div>
+<div class="grid g2" style="margin-top:32px">
+<div><div class="lbl">Every package includes</div><ul class="mut" style="margin:0;padding-left:18px;line-height:1.9">
+<li>A full system demo before you buy</li><li>Set up under your own name, logo and colours</li><li>Your whole student base set up before go-live</li><li>Hosting, updates, bug fixes and backups</li><li>Guides and training for teachers and admin staff</li><li>6 months of maintenance, free</li><li>AI marking for writing and speaking</li></ul></div>
+<div><div class="lbl">From demo to go-live</div><div class="grid g2">
+<div class="card"><b class="gs" style="color:var(--lime)">1 · Demo</b><p class="small mut">See it live, on your subject.</p></div>
+<div class="card"><b class="gs" style="color:var(--lime)">2 · Sign</b><p class="small mut">Agreement and deposit.</p></div>
+<div class="card"><b class="gs" style="color:var(--lime)">3 · Setup</b><p class="small mut">Your brand, students and papers.</p></div>
+<div class="card"><b class="gs" style="color:var(--lime)">4 · Go live</b><p class="small mut">Training, then launch.</p></div>
+</div></div>
+</div>
+<p class="note">Launch bonus: the first 3 institutes to sign get 9 months of free maintenance instead of 6. IELTS and English are ready now; other courses are quoted separately. Deposit on signing, balance at go-live; non-refundable once setup starts. All prices in LKR. You get a licence to use the hosted system; the code stays with COREFRAME.</p>
+</div></div>
+</section>
+
+<!-- ================= MARKLY ================= -->
+<section class="view" id="markly" role="tabpanel" aria-labelledby="t-markly" hidden>
+
+<div class="band"><div class="in hero">
+<div>
+<span class="pill">Pilot now open</span>
+<h1 style="margin-top:20px">Markly. Revision that marks itself<span class="dot">.</span></h1>
+<p class="lead mut">Lessons, practice and instant marking for Cambridge and Edexcel students. Now inviting schools and tuition institutes to a 4-week pilot.</p>
+<div class="stats">
+<div class="stat"><b>2</b><span class="mut">Exam boards: Cambridge and Edexcel</span></div>
+<div class="stat"><b>10</b><span class="mut">Question types, most marked instantly</span></div>
+<div class="stat"><b>5</b><span class="mut">Ways to learn every lesson</span></div>
+</div>
+</div>
+<!-- the working lesson -->
+<div class="win mk" id="lesson">
+<div class="wbar"><i></i><i></i><i></i><b style="font-family:'Space Grotesk',sans-serif">Markly</b><span style="margin-left:auto">Edexcel · IGCSE · Year 10 · Biology</span></div>
+<div class="wbody">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><b class="gs" style="font-size:22px">Enzymes</b><span class="small" style="color:#555">Unit 3 · Lesson 2</span></div>
+<div class="ltabs" role="tablist" id="ltabs"></div>
+<div class="pane" id="pane"></div>
+</div>
+</div>
+</div>
+<p class="note in" style="margin-top:16px">Try every tab. Drawn preview of the Markly interface with sample lesson content.</p>
+</div>
+
+<div class="band" style="padding-top:0"><div class="in">
+<div class="lbl">The problem — tap a card to see the fix</div>
+<h2 style="margin-bottom:32px">Students revise a lot. They get very little back.</h2>
+<div class="psg" id="psm"></div>
+</div></div>
+
+<div class="band dark"><div class="in">
+<div class="lbl">Visual learning</div>
+<div class="grid g2" style="align-items:center;gap:clamp(24px,4vw,64px)">
+<div>
+<h2>Every topic, explained step by step<span class="dot">.</span></h2>
+<p class="mut" style="margin-top:16px;font-size:18px">Markly builds a visual lesson for each topic with AI. Students step through a diagram that moves, one idea at a time, then test it straight away in practice and flashcards.</p>
+<div style="display:flex;gap:8px;margin-top:24px;flex-wrap:wrap"><button class="btn" type="button" id="vplay">▶ Play the lesson</button></div>
+</div>
+<div class="win mk"><div class="wbar"><i></i><i></i><i></i><span>Visual lesson · Enzyme action</span></div><div class="wbody" id="vbig"></div></div>
+</div>
+<p class="note">Drawn preview of a Markly visual lesson. Sample content.</p>
+</div></div>
+
+<div class="band"><div class="in">
+<div class="lbl">What's inside</div>
+<h2 style="margin-bottom:24px">Ten question types. Most mark themselves.</h2>
+<div class="chips"><span class="chip" style="display:inline-flex;align-items:center;color:var(--teal)">● Instant</span><span class="chip" style="display:inline-flex;align-items:center;color:var(--amber)">● AI-marked</span><span class="chip" style="display:inline-flex;align-items:center;color:#777">● Self-marked</span></div>
+<div class="qt" id="qt"></div>
+<div class="grid g2" style="margin-top:32px">
+<div class="card dark" style="background:var(--ink);color:var(--bg)"><div class="lbl" style="color:var(--lime)">For teachers</div><h3>Build lessons once. Use them every year.</h3>
+<ul style="margin:16px 0 0;padding-left:18px;line-height:1.9;color:#C9C5B8"><li>Lesson editor with six tabs</li><li>Question builder for every type</li><li>Upload past paper PDFs</li><li>Approval step before anything goes live</li></ul></div>
+<div class="card"><div class="lbl">For students and parents</div><h3>Clear next step. Clear progress.</h3>
+<ul class="mut" style="margin:16px 0 0;padding-left:18px;line-height:1.9"><li>Five ways to learn each lesson</li><li>Per-question timer for exam pace</li><li>Feedback on every marked answer</li><li>Parent progress page</li></ul></div>
+</div>
+<div class="grid g2" style="margin-top:32px;align-items:start">
+<div><div class="lbl">Coverage</div>
+<div class="card scroll" style="padding:8px 16px"><table class="cov"><thead><tr><th style="text-align:left">Board</th><th>Primary</th><th>Checkpoint</th><th>IGCSE</th><th>A Level</th></tr></thead>
+<tbody><tr><td style="text-align:left;font-weight:600">Cambridge</td><td>○</td><td>○</td><td>○</td><td>○</td></tr>
+<tr><td style="text-align:left;font-weight:600">Edexcel</td><td>○</td><td>—</td><td><span class="live">Live · Y10 Biology</span></td><td>○</td></tr></tbody></table></div>
+<p class="note">○ Rolling out. Pilot schools help choose the next subjects to open.</p></div>
+<div class="win mk"><div class="wbar"><i></i><i></i><i></i><span>Parent view</span></div><div class="wbody">
+<b>Student · Year 10 Biology</b><div id="par" style="margin-top:8px"></div>
+<p class="small" style="color:#666;margin-top:12px">Sample progress.</p></div></div>
+</div>
+</div></div>
+
+<div class="band dark"><div class="in">
+<div class="lbl">Join the pilot</div>
+<h2 style="margin-bottom:32px">One class. Four weeks. Measured results.</h2>
+<div class="grid g4">
+<div class="card"><b class="gs" style="color:var(--lime);font-size:24px">01</b><h3 style="margin:8px 0">Talk</h3><p class="small mut">A short call. We show Markly and agree the class and subject.</p></div>
+<div class="card"><b class="gs" style="color:var(--lime);font-size:24px">02</b><h3 style="margin:8px 0">Set up</h3><p class="small mut">We create accounts for your students, teacher and parents.</p></div>
+<div class="card" style="background:var(--lime);color:var(--ink);border-color:var(--lime)"><b class="gs" style="font-size:24px">03</b><h3 style="margin:8px 0">4-week pilot</h3><p class="small">Students learn and practise on Markly alongside normal classes.</p></div>
+<div class="card"><b class="gs" style="color:var(--lime);font-size:24px">04</b><h3 style="margin:8px 0">Review</h3><p class="small mut">We compare results together and decide the next step.</p></div>
+</div>
+<div class="grid g2" style="margin-top:32px">
+<div><div class="lbl">How we measure it</div><p class="mut">Same class, same topics. A quiz at the start and a same-level quiz at week 4. You see the class average and each student's change.</p></div>
+<div class="grid g2">
+<div><div class="lbl">You get</div><ul class="mut small" style="margin:0;padding-left:18px;line-height:1.9"><li>Markly for one class, four weeks</li><li>Teacher, student and parent accounts</li><li>Set-up and a teacher walkthrough</li><li>A start-and-finish results summary</li></ul></div>
+<div><div class="lbl">We ask</div><ul class="mut small" style="margin:0;padding-left:18px;line-height:1.9"><li>One class in a live subject</li><li>A teacher to point students to it</li><li>Honest feedback at the end</li><li>Pilot terms agreed before we start</li></ul></div>
+</div></div>
+</div></div>
+</section>
+</main>
+
+<footer class="band"><div class="in foot">
+<div><a href="https://coreframe.agency" target="_blank" rel="noopener" aria-label="COREFRAME website"><img src="brand/logo-dark.png" alt="coreframe." style="height:32px;width:auto"></a><p class="small mut" style="margin-top:8px">Systems / Strategy / Design</p><a class="btn" href="https://coreframe.agency" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;margin-top:16px;text-decoration:none">See more of our work at coreframe.agency →</a></div>
+<div style="text-align:right"><p class="small mut">Book a demo — call or WhatsApp</p><p class="gs" style="font-size:32px">072 154 2069</p></div>
+</div></footer>
+
+<dialog id="dlg"><img id="dimg" alt="Official result, enlarged"><div style="text-align:right;margin-top:12px"><button class="btn" type="button" id="dclose">Close</button></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* tabs + hash */
+const show=v=>{if(v!=='markly')v='ielts';$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));$$('.view').forEach(x=>x.hidden=x.id!==v)};
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.v;show(t.dataset.v);window.scrollTo({top:0})}));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+const VL=[
+['An enzyme has an active site.','Each enzyme has a pocket with a specific shape.'],
+['A substrate moves in.','Only a substrate with the matching shape can fit.'],
+['Lock and key.','The substrate binds to the active site, forming an enzyme–substrate complex.'],
+['Products are released.','The substrate is broken down. The enzyme is unchanged and can be used again.'],
+['Too hot: denatured.','Above about 40 °C the active site changes shape. The substrate no longer fits.']];
+const svg=k=>{const den=k===4,sx=k===0?999:k===1?250:k>=2&&k<4?190:250;
+ const site=den?'M150 70 q15 -30 35 -10 q20 -25 40 5':'M150 70 h20 v-24 h40 v24 h20';
+ let s=`<svg viewBox="0 0 400 220" role="img" aria-label="${VL[k][0]}"><rect x="0" y="0" width="400" height="220" fill="none"/>`;
+ s+=`<path d="M70 200 Q60 70 150 70 ${den?'q15 -30 35 -10 q20 -25 40 5':'h20 v-24 h40 v24 h20'} Q330 70 320 200 Z" fill="#245E55" opacity=".9"/>`;
+ s+=`<text x="195" y="160" text-anchor="middle" fill="#fff" font-size="16" font-family="Inter" font-weight="700">Enzyme</text>`;
+ if(k===1)s+=`<rect x="${sx-20}" y="0" width="40" height="28" rx="4" fill="#F59E0B"/><text x="${sx+30}" y="20" font-size="13" font-family="Inter" fill="#111">substrate</text><path d="M250 34 L215 44" stroke="#111" stroke-dasharray="4 3" fill="none"/>`;
+ if(k===2)s+=`<rect x="170" y="46" width="40" height="28" rx="4" fill="#F59E0B"/><text x="240" y="30" font-size="13" font-family="Inter" fill="#111">fits the active site</text>`;
+ if(k===3)s+=`<rect x="250" y="6" width="18" height="28" rx="4" fill="#F59E0B"/><rect x="290" y="16" width="18" height="28" rx="4" fill="#F59E0B"/><text x="250" y="62" font-size="13" font-family="Inter" fill="#111">products</text>`;
+ if(k===4)s+=`<rect x="300" y="8" width="40" height="28" rx="4" fill="#F59E0B"/><text x="246" y="30" font-size="20" fill="#DC2626">✗</text><text x="20" y="30" font-size="14" font-family="Inter" font-weight="700" fill="#DC2626">60 °C</text>`;
+ if(k===0)s+=`<text x="190" y="30" text-anchor="middle" font-size="13" font-family="Inter" fill="#111">active site</text><path d="M190 36 V44" stroke="#111"/>`;
+ return s+'</svg>'};
+/* flip cards: big problem tiles -> solution with a visual */
+const IC={
+clock:'<svg viewBox="0 0 120 120"><rect x="18" y="30" width="64" height="80" rx="4" fill="#fff" stroke="#B9B5A8" transform="rotate(-8 50 70)"/><rect x="30" y="24" width="64" height="80" rx="4" fill="#fff" stroke="#B9B5A8" transform="rotate(5 62 64)"/><circle cx="86" cy="34" r="24" fill="#0B0B0B"/><path d="M86 20v14l10 6" stroke="#A6FF00" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+paper:'<svg viewBox="0 0 120 120"><rect x="28" y="14" width="64" height="92" rx="4" fill="#fff" stroke="#B9B5A8"/><g stroke="#D8D4C6" stroke-width="4" stroke-linecap="round"><path d="M40 34h40M40 48h40M40 62h28M40 76h36"/></g><path d="M70 92l22-22 8 8-22 22h-8z" fill="#0B0B0B"/></svg>',
+late:'<svg viewBox="0 0 120 120"><rect x="20" y="22" width="80" height="76" rx="6" fill="#fff" stroke="#B9B5A8"/><path d="M20 40h80" stroke="#B9B5A8"/><g fill="#D8D4C6"><rect x="30" y="50" width="12" height="10"/><rect x="48" y="50" width="12" height="10"/><rect x="66" y="50" width="12" height="10"/><rect x="30" y="66" width="12" height="10"/><rect x="48" y="66" width="12" height="10"/></g><rect x="66" y="66" width="12" height="10" fill="#0B0B0B"/><text x="60" y="114" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#4a4842">Day 7</text></svg>',
+lost:'<svg viewBox="0 0 120 120"><g fill="none" stroke="#B9B5A8" stroke-width="3" stroke-dasharray="6 5"><rect x="18" y="66" width="16" height="34"/><rect x="42" y="48" width="16" height="52"/><rect x="66" y="58" width="16" height="42"/><rect x="90" y="30" width="16" height="70"/></g><text x="60" y="22" text-anchor="middle" font-family="Space Grotesk,Inter" font-size="22" font-weight="700" fill="#0B0B0B">?</text></svg>',
+scatter:'<svg viewBox="0 0 120 120"><rect x="10" y="30" width="46" height="60" rx="3" fill="#fff" stroke="#B9B5A8" transform="rotate(-10 33 60)"/><rect x="40" y="20" width="46" height="60" rx="3" fill="#fff" stroke="#B9B5A8" transform="rotate(7 63 50)"/><rect x="62" y="44" width="46" height="60" rx="3" fill="#fff" stroke="#B9B5A8" transform="rotate(-4 85 74)"/><rect x="70" y="56" width="30" height="4" fill="#D8D4C6"/><rect x="70" y="66" width="22" height="4" fill="#D8D4C6"/></svg>',
+q:'<svg viewBox="0 0 120 120"><g fill="#D8D4C6"><rect x="14" y="28" width="70" height="10" rx="5"/><rect x="14" y="54" width="70" height="10" rx="5"/><rect x="14" y="80" width="70" height="10" rx="5"/></g><g font-family="Space Grotesk,Inter" font-size="18" font-weight="700" fill="#0B0B0B"><text x="94" y="38">?</text><text x="94" y="64">?</text><text x="94" y="90">?</text></g></svg>'};
+const flips=(el,arr)=>{el.innerHTML=arr.map(([ic,p,d,s,sd,vis])=>`<button class="ps" type="button" aria-pressed="false"><div class="f fr"><div class="art">${IC[ic]}</div><h3>${p}</h3><p class="mut">${d}</p><span class="hint">See how we solved it →</span></div><div class="f bk"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill">✓ Solved</span><s>${p}</s></div><h3>${s}</h3><p style="color:#C9C5B8;font-size:15px">${sd}</p><div class="vis">${vis}</div><span class="hint">← Back to the problem</span></div></button>`).join('');
+ el.querySelectorAll('.ps').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))}))};
+const bar=(n,v,mx,c)=>`<div style="display:grid;grid-template-columns:90px minmax(0,1fr) 32px;gap:8px;align-items:center;margin:5px 0"><span>${n}</span><div style="height:8px;background:#eee;border-radius:4px"><div style="height:8px;width:${v/mx*100}%;background:${c};border-radius:4px"></div></div><b style="text-align:right">${v}</b></div>`;
+flips($('#psg'),[
+['clock','Marking takes days.','Teachers lose their evenings to stacks of papers.','Marked in seconds.','Score, band and every answer explained.',`<div class="pad"><div style="display:flex;justify-content:space-between"><b>Reading · Test 4</b><b class="gs" style="font-size:18px">31/40 · Band 7.0</b></div><div class="ans ok" style="margin-top:8px">✓ Q12 · True</div><div class="ans no" style="margin-top:6px">✗ Q13 · Correct: town hall — paragraph C</div><div class="ans ok" style="margin-top:6px">✓ Q14 · Not Given</div></div>`],
+['paper','Students practise on paper.','The real IELTS is on a computer. Exam day is their first try.','The real computer-based format.','Timer, question navigator and auto-submit.',`<img src="img/test.jpg" alt="Live reading test screen">`],
+['late','Feedback comes too late.','By the time an essay is marked, the student has moved on.','AI feedback the same day.','A band for every criterion, plus model answers.',`<div class="pad"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><b>Writing Task 2</b><b class="gs" style="font-size:18px">Band 6.0</b></div>${bar('Task',6.0,9,'#0B0B0B')}${bar('Coherence',6.5,9,'#0B0B0B')}${bar('Vocabulary',6.0,9,'#0B0B0B')}${bar('Grammar',5.5,9,'#0B0B0B')}<span style="color:#666;font-size:11px">Sample marks</span></div>`],
+['lost','Progress is invisible.','Bands sit in notebooks, spreadsheets and WhatsApp groups.','Every band, in one place.','From placement to the final exam.',`<img src="img/exams.jpg" alt="Exams tab on the live system">`]]);
+flips($('#psm'),[
+['scatter','Material is scattered.','Notes, tutes, past papers and photos of the board, all in different places.','Every lesson, five ways.','Notes, visual lesson, practice, flashcards and past paper questions together.',`<div class="pad"><b>Enzymes · Unit 3</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${['Notes','Visual lesson','Practice','Flashcards','Past paper Qs'].map((t,i)=>`<span style="padding:6px 10px;border-radius:6px;font-weight:600;${i===1?'background:#245E55;color:#fff':'background:#F3F4F6'}">${t}</span>`).join('')}</div><div style="margin-top:12px;height:6px;background:#E5E7EB;border-radius:3px"><div style="width:60%;height:6px;background:#245E55;border-radius:3px"></div></div><span style="color:#666;font-size:11px">60% of lesson done</span></div>`],
+['clock','Practice is marked late.','Teachers can\'t mark every attempt. The lesson moves on.','Marked as they answer.','Objective questions instantly; short answers by AI with a line of feedback.',`<div class="pad"><div style="color:#555">Short answer · AI-marked</div><b>Why does the rate fall above 40 °C?</b><div style="background:#F9FAFB;border-radius:6px;padding:6px 8px;margin:6px 0">"The enzyme gets denatured."</div><div style="background:#FFFBEB;border-radius:6px;padding:6px 8px"><b style="background:#FEF3C7;color:#92400E;padding:0 6px;border-radius:3px">2/3</b> Say the active site changes shape.</div><span style="color:#666;font-size:11px">Sample feedback</span></div>`],
+['q','No feedback while revising.','Students don\'t know which answers are wrong, or why.','Feedback on every answer.','Plus a visual lesson that explains each topic step by step.',`<div class="pad" style="background:#EAE4DA;height:100%">${svg(2)}</div>`],
+['lost','Parents see nothing.','Until the term test, no one outside class knows how it\'s going.','A parent progress page.','Lessons done and practice progress on one page.',`<div class="pad"><b>Student · Year 10 Biology</b><div style="margin-top:6px">${bar('Cells',100,100,'#245E55')}${bar('Enzymes',60,100,'#245E55')}${bar('Nutrition',25,100,'#245E55')}</div><span style="color:#666;font-size:11px">Sample progress</span></div>`]]);
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('[data-w]').forEach(d=>d.style.width=d.dataset.w+'%');io.unobserve(x.target)}}),{threshold:.3});
+
+/* exam control */
+const EX=[['Locked','The exam sits in the Exam tab, locked. Students can\'t see it yet.','Locked'],['Open','On the day, the teacher presses Open. Students can start.','Open now'],['Sit','Students sit it on one timer or a timer per part. Answers save as they go and it auto-submits at zero.','In progress'],['Held','Results can be held while marking finishes. Students see "Results soon".','Results soon'],['Released','The teacher presses Release. Every student sees their band, scores and answers at once.','Band 6.0']];
+let ek=0;
+const drawE=()=>{$('#exs').innerHTML=EX.map(([n],i)=>`<button class="chip" type="button" aria-pressed="${i===ek}" data-e="${i}" style="${i===ek?'background:var(--lime);color:var(--ink);border-color:var(--lime)':'background:#151515;color:var(--bg);border-color:#333'}">${i+1} · ${n}</button>`).join('');
+ const [n,d,st]=EX[ek];
+ $('#exc').innerHTML=`<div><h3 style="font-size:24px">${n}</h3><p class="mut" style="margin-top:8px">${d}</p><div style="display:flex;gap:8px;margin-top:16px"><button class="btn" type="button" id="enx">${ek<EX.length-1?'Next step →':'Start again'}</button></div></div><div class="win"><div class="wbar"><i></i><i></i><i></i><span>Student · Exam tab</span></div><div class="wbody" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><b>Midway Exam</b><div class="small" style="color:#555">Listening · Reading · Writing</div></div><span style="font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap;${ek===4?'background:#A6FF00':ek===0?'background:#eee;color:#555':'background:#0B0B0B;color:#fff'}">${st}</span></div></div>`;
+ $$('#exs .chip').forEach(b=>b.addEventListener('click',()=>{ek=+b.dataset.e;drawE()}));
+ $('#enx').addEventListener('click',()=>{ek=(ek+1)%EX.length;drawE()})};
+drawE();
+
+/* roles */
+const RL={Student:[['Dashboard','Current and target band, a card per skill with a trend line, streak and suggested papers.'],['Practice papers','Every skill, any time, retake as often as needed. Results show straight away.'],['Real test screens','Passage beside questions, audio, chart prompts, speaking recorded in the browser.'],['Results that teach','Every answer with the correct one and an explanation. One tap asks the AI to explain a mistake.'],['Class chat','Teacher posts, tasks, question sets marked automatically, pins and notes.'],['AI tutor','An English tutor students can ask, open only while the teacher allows it.']],
+Teacher:[['Teacher portal','Schedule, today\'s class with attendance and notes, every paper with its answers.'],['Class chats','Post text, photos, PDFs, audio, papers and question sets. Mark written answers Good or Redo with feedback.'],['Who did the task','For each task: who saw it, opened it and finished it, with their score.'],['Exam control','Open, lock and release results for class exams.'],['Results sheets','A summary of the whole class, then each student\'s full sheet, saved as PDF.'],['Daily task','A group can post an automatic practice task every morning.']],
+Admin:[['Paper builder','Reading, Listening, Writing and Speaking papers with 10 IELTS question types.'],['AI paper import','Paste a paper from Word or PDF and the AI turns it into a structured paper.'],['Results','Every result, filter by skill or band range, search by student.'],['Students','Add students, switch free trial or full access, batch labels.'],['Programme tracker','Timetable, batches, attendance, teachers and progress by student.'],['WhatsApp reminders','Automatic class reminders to teachers when WhatsApp Business is set up.']]};
+let rl='Student';
+const drawR=()=>{$('#rls').innerHTML=Object.keys(RL).map(r=>`<button class="chip" type="button" aria-pressed="${r===rl}" data-r="${r}">${r}</button>`).join('');
+ $('#rlg').innerHTML=RL[rl].map(([t,d])=>`<div class="card"><h3>${t}</h3><p class="mut small" style="margin-top:8px;font-size:15px">${d}</p></div>`).join('');
+ $$('#rls .chip').forEach(b=>b.addEventListener('click',()=>{rl=b.dataset.r;drawR()}))};
+drawR();
+
+
+/* ===== live demo (rebuilt real interface) ===== */
+{
+const RS=$('#rs'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=`<div class="nav"><span class="lg">YI</span><b>Your Institute</b><span class="msg">Messages</span><span class="av">S</span></div>`;
+const cursor=`<svg class="cur" id="cur" viewBox="0 0 24 24" style="left:70%;top:80%"><path d="M3 2l7 19 2.6-7.6L20 11z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>`;
+let timers=[];const T=(f,ms)=>timers.push(setTimeout(f,RM?0:ms));const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+const count=(el,to,dec,ms=900)=>{if(RM){el.textContent=to.toFixed(dec);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms);el.textContent=(to*k).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const move=(sel,dx=.5,dy=.5)=>{const c=RS.querySelector('#cur'),t=RS.querySelector(sel);if(!c||!t)return;const r=RS.getBoundingClientRect(),q=t.getBoundingClientRect();c.style.left=(q.left-r.left+q.width*dx)+'px';c.style.top=(q.top-r.top+q.height*dy)+'px'};
+const S=[
+{n:'Student dashboard',d:'Band, progress, every skill',u:'/student/dashboard',
+ h:()=>nav+`<div class="pg"><div class="cd"><div class="ey">My progress</div><h4>Where you started, and how you have grown</h4><div class="steps">${[['Start','Placement test',5.0,''],['Step 1','Exam Paper 1',5.5,'+0.5'],['Step 2','Midway Exam',6.0,'+1.0'],['Step 3','Final Exam',6.5,'+1.5']].map(([a,b,v,u])=>`<div class="st"><small>${a}</small><strong>${b}</strong><em>${v.toFixed(1)}</em><div class="bar"><div data-w="${v/9*100}"></div></div>${u?`<span class="up">▲ ${u}</span>`:''}</div>`).join('')}</div></div>
+<div class="hero"><div><div class="ey">My dashboard</div><h4 style="font-size:22px;margin:2px 0 6px">Hi Student</h4><div style="font-size:13px;color:#475569">Up 1.5 bands since placement. Writing is next to work on.</div></div><div class="bandc"><div class="ey" style="color:#6b7280">Your band</div><em id="bd">0.0</em><div style="font-size:12px">Target <b>7.0</b> · <span style="color:#B45309">0.5 to go</span></div></div></div>
+<div class="skills">${[['Reading',7.0,'M2 30 L30 24 L58 20 L86 12 L114 8','#0056D2'],['Listening',6.5,'M2 28 L30 26 L58 18 L86 16 L114 12','#0056D2'],['Writing',6.0,'M2 30 L30 28 L58 24 L86 22 L114 18','#E67700'],['Speaking',6.0,'M2 26 L30 24 L58 22 L86 18 L114 16','#0056D2']].map(([n,v,p,c])=>`<div class="sk"><b>${n}</b><svg viewBox="0 0 116 34" preserveAspectRatio="none"><path d="${p}" fill="none" stroke="${c}" stroke-width="2.5"/></svg><b style="font-size:20px;color:${c}">${v.toFixed(1)}</b></div>`).join('')}</div></div>`,
+ run:()=>{RS.querySelectorAll('.st').forEach((e,i)=>T(()=>{e.classList.add('on');e.querySelector('.bar div').style.width=e.querySelector('[data-w]').dataset.w+'%'},300+i*450));T(()=>count(RS.querySelector('#bd'),6.5,1,1100),2000);T(()=>RS.querySelectorAll('.sk').forEach(e=>e.classList.add('on')),2600)}},
+{n:'Real exam screen',d:'Timer, navigator, auto-save',u:'/exam/reading',
+ h:()=>`<div class="tbar"><span><b>Your Institute</b> · Reading 010 · Passage 1 of 3</span><span class="tim" id="tm">59:59</span></div><div class="split"><div class="psg"><b style="font-family:Arial">The Rise of Remote Work</b><p>The widespread adoption of remote work is one of the most significant shifts in working culture of the past century. <mark id="mk">Although working from home was already growing before 2020</mark>, the global pandemic dramatically accelerated the trend.</p><p>Proponents of remote work point to a range of benefits. Studies have found that many employees report higher job satisfaction and reduced commuting stress. For employers, savings on office space represent a significant advantage.</p><p>However, remote work also presents genuine challenges that should not be overlooked.</p></div>
+<div class="qs"><div style="font-size:11px;font-weight:700;color:#6b7280;margin-bottom:6px">QUESTION NAVIGATOR</div><div class="navq">${Array.from({length:13},(_,i)=>`<span class="${i<3?'d':''}">${i+1}</span>`).join('')}</div>
+${[[4,'Remote work began growing before 2020.'],[5,'Most employers now prefer office work.']].map(([n,q],k)=>`<div class="q"><b>${n}.</b> ${q}${['TRUE','FALSE','NOT GIVEN'].map((o,j)=>`<div class="opt" id="o${k}${j}"><i></i>${o}</div>`).join('')}</div>`).join('')}</div></div>`+cursor,
+ run:()=>{let t=3599;const tm=RS.querySelector('#tm');const iv=setInterval(()=>{if(!RS.contains(tm)){clearInterval(iv);return}t--;tm.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`},1000);timers.push(setTimeout(()=>clearInterval(iv),20000));
+  T(()=>move('#o00'),500);T(()=>{RS.querySelector('#o00').classList.add('sel');RS.querySelectorAll('.navq span')[3].classList.add('d')},1200);
+  T(()=>move('#o12'),2000);T(()=>{RS.querySelector('#o12').classList.add('sel');RS.querySelectorAll('.navq span')[4].classList.add('d')},2700)}},
+{n:'Instant results',d:'Score, band, AI explanations',u:'/exam/results',
+ h:()=>`<div class="rhead"><small>YOUR INSTITUTE · CBT PLATFORM</small><b>Test complete</b><small>READING 010</small></div><div class="stats">${[['31/40','Raw score','#0056D2'],['31','Correct','#2E7D32'],['9','Wrong','#D32F2F'],['7.0','Band','#0056D2']].map(([v,l,c])=>`<div class="stt"><em style="color:${c}" data-v="${v}">0</em><span>${l}</span></div>`).join('')}</div>
+<div class="pg"><div class="cd"><div class="brk">${[['Passage 1',9,10],['True / False / Not Given',11,13],['Passage 2',12,15],['Matching headings',6,8]].map(([n,a,b])=>`<div class="bk"><div><span>${n}</span><span>${a}/${b}</span></div><div class="bar" style="margin-top:5px"><div data-w="${a/b*100}"></div></div></div>`).join('')}</div></div>
+<div class="cd" style="padding:8px 16px"><div class="ar"><b>12</b><span>Remote work began growing before 2020.</span><span class="ok">TRUE</span><span class="ok">✓</span></div><div class="ar"><b>13</b><span>The writer says employers save on travel.</span><span class="no">TRUE → NOT GIVEN</span><span class="aib" id="aib">Why is this wrong?</span></div><div class="ai" id="ai" hidden></div></div></div>`+cursor,
+ run:()=>{RS.querySelectorAll('.stt em').forEach((e,i)=>T(()=>{const v=e.dataset.v;if(v.includes('/')){const el=document.createElement('b');el.style.font='inherit';e.textContent='';e.append(el,'/40');count(el,31,0)}else count(e,parseFloat(v),v.includes('.')?1:0)},200+i*200));
+  T(()=>RS.querySelectorAll('.bk .bar div').forEach(d=>d.style.width=d.dataset.w+'%'),900);
+  T(()=>move('#aib'),1800);T(()=>{const a=RS.querySelector('#ai');a.hidden=false;const txt='The passage mentions savings on office space, not travel. Travel costs are never discussed, so the answer is NOT GIVEN.';let i=0;const f=()=>{a.textContent=txt.slice(0,++i);if(i<txt.length)timers.push(setTimeout(f,RM?0:18))};f()},2600)}},
+{n:'AI writing feedback',d:'Band per criterion, model answers',u:'/exam/writing-results',
+ h:()=>`<div class="rhead"><small>YOUR INSTITUTE · WRITING TEST</small><b>Writing test complete</b><small>IELTS WRITING 016</small></div><div class="three">${[['Task 1 band',6.0],['Overall band',6.5],['Task 2 band',6.5]].map(([l,v],i)=>`<div class="stt"><em style="color:${i===1?'#0056D2':'#0B2A5B'};font-size:${i===1?32:24}px" data-v="${v}">0.0</em><span>${l}</span></div>`).join('')}</div>
+<div class="pg"><div class="cd"><div class="ey" style="margin-bottom:6px">Task 2 analysis</div>${[['Task Response',6.5],['Coherence & Cohesion',7.0],['Lexical Resource',6.5],['Grammatical Range',6.0]].map(([n,v])=>`<div class="crit"><span>${n}</span><div class="bar"><div data-w="${v/9*100}"></div></div><b>${v.toFixed(1)}</b></div>`).join('')}</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="cd" style="font-size:13px"><b style="color:#2E7D32">Strengths</b><div style="margin-top:4px">Clear position and well-linked paragraphs.</div></div><div class="cd" style="font-size:13px"><b style="color:#B45309">Improve</b><div style="margin-top:4px">Use more complex sentences with fewer errors.</div></div></div>
+<div class="cd"><div class="tg"><span id="m6" class="on">Band 6</span><span id="m7">Band 7</span></div><div id="ma" style="font-size:13px;color:#334155">Model answers show what the next band looks like.</div></div></div>`+cursor,
+ run:()=>{RS.querySelectorAll('.three em').forEach((e,i)=>T(()=>count(e,parseFloat(e.dataset.v),1),200+i*250));T(()=>RS.querySelectorAll('.crit .bar div').forEach((d,i)=>setTimeout(()=>d.style.width=d.dataset.w+'%',i*200)),900);
+  T(()=>move('#m7'),2200);T(()=>{RS.querySelector('#m6').classList.remove('on');RS.querySelector('#m7').classList.add('on');RS.querySelector('#ma').textContent='Band 7 example: "While some argue that remote work weakens teams, I believe its benefits outweigh the drawbacks, provided companies invest in communication."'},2900)}}];
+let di=0,play=!RM,dt=null,t0=0;const DUR=7000;
+$('#dsteps').innerHTML=S.map((x,i)=>`<button class="dstep" type="button" role="tab" data-d="${i}"><b>${i+1}. ${x.n}</b><span>${x.d}</span><i></i></button>`).join('');
+const go=i=>{clear();di=i;RS.innerHTML=S[i].h();$('#durl').textContent='yourinstitute.lk'+S[i].u;$$('.dstep').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.querySelector('i').style.cssText='width:0;transition:none'});
+ requestAnimationFrame(()=>{S[i].run();const bar=$$('.dstep')[i].querySelector('i');if(play){bar.style.cssText=`width:100%;transition:width ${DUR}ms linear`}});
+ clearTimeout(dt);if(play)dt=setTimeout(()=>go((di+1)%S.length),DUR)};
+$$('.dstep').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));
+$('#dplay').addEventListener('click',()=>{play=!play;$('#dplay').textContent=play?'❚❚':'▶';$('#dplay').setAttribute('aria-label',play?'Pause tour':'Play tour');go(di)});
+let started=false;const dio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;go(0)}},{threshold:.25});dio.observe(RS);
+if(RM){$('#dplay').textContent='▶'}
+}
+
+
+/* ===== message board demo ===== */
+{
+const M=$('#mbm');let pinned=false,ann=false;
+const add=(html,cls='t')=>{const d=document.createElement('div');d.className='mg '+cls;d.innerHTML=html;M.append(d);M.scrollTop=M.scrollHeight;return d};
+const seed=()=>{M.innerHTML='';
+ add('<small>Ms Perera · Teacher</small>Good morning! Today: Reading Passage 2. Bring headphones for listening at 11.');
+ add('<small>Student A</small>Will the mock be on Friday?','s');
+ add('<small>Ms Perera · Teacher</small>Yes, Friday 9 am. It opens on the Exam tab.')};
+seed();
+const tick=(el,to,ms=1600)=>{const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const act={
+ task:()=>{const d=add('<small>Ms Perera · Teacher</small><span class="tag">TASK</span>Do IELTS Reading 010 before Thursday.<div class="trk"><span>Seen <b>0</b>/12</span><span>Opened <b>0</b>/12</span><span>Done <b>0</b>/12</span></div>');const b=d.querySelectorAll('.trk b');tick(b[0],11);setTimeout(()=>tick(b[1],9),500);setTimeout(()=>tick(b[2],6),1000);$('#gl').textContent='Teacher: Do IELTS Reading 010…'},
+ qs:()=>{add('<small>Ms Perera · Teacher</small><span class="tag">QUESTION SET</span>Vocabulary check: 3 questions<div class="q" style="margin-top:6px"><span>1. "Substantial" means…</span><span>MCQ</span></div><div class="q"><span>2. Opposite of "scarce"</span><span>Type</span></div><div class="q"><span>3. True or false: "data" is plural</span><span>T/F</span></div>');
+  setTimeout(()=>add('<small>Student B</small>Answered the question set · <b class="gd">3/3 ✓</b> marked automatically','s'),900);
+  setTimeout(()=>add('<small>Student E</small>Answered the question set · <b class="rd">2/3</b> marked automatically','s'),1700)},
+ check:()=>{add('<small>Student C · written answer</small>"Remote work gives more flexibility, but some workers feel isolated."','s');
+  setTimeout(()=>add('<small>Ms Perera checked this</small><span class="gd">✓ Good · 8/10</span><div style="margin-top:4px">Clear idea. Add an example to reach band 7.</div>'),900)},
+ media:()=>add('<small>Ms Perera · Teacher</small><div style="display:flex;gap:8px;align-items:center"><span class="gi" style="background:#D32F2F;width:30px;height:30px">PDF</span><div><b>Writing Task 1 · model answers.pdf</b><div style="color:#6b7280;font-size:12px">Tap to open</div></div></div><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="gi" style="background:#0F766E;width:30px;height:30px">▶</span><div><b>Listening Section 3 · audio</b><div style="height:4px;background:#e3e9f2;border-radius:2px;margin-top:4px;width:160px"><div style="width:35%;height:4px;background:#0056D2;border-radius:2px"></div></div></div></div>'),
+ pin:()=>{const t=[...M.querySelectorAll('.mg.t')].pop();if(!t)return;t.classList.toggle('pin');pinned=t.classList.contains('pin');$('#pinbox').hidden=!pinned;$('#pinned').textContent=pinned?t.textContent.replace(/^.*?Teacher/,'').slice(0,60)+'…':''},
+ ann:b=>{ann=!ann;b.setAttribute('aria-pressed',ann);const i=$('#mbi');i.classList.toggle('lock',ann);i.querySelector('span').textContent=ann?'Only teachers can post. Students can reply.':'Message the class…'},
+ reset:()=>{seed();pinned=ann=false;$('#pinbox').hidden=true;$('#mbi').classList.remove('lock');$('#mbi span').textContent='Message the class…';$$('#mbtools [aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'))}};
+$$('#mbtools .tool').forEach(b=>b.addEventListener('click',()=>act[b.dataset.t](b)));
+}
+
+/* photo scroller */
+$$('[data-sc]').forEach(b=>b.addEventListener('click',()=>$('#shots').scrollBy({left:+b.dataset.sc*400,behavior:'smooth'})));
+
+/* results gallery */
+$('#rgal').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-i="${i}" aria-label="Enlarge result ${i}"><img src="img/r${i}.jpg" alt="Official IELTS result ${i}, name hidden" loading="lazy"></button>`).join('');
+const dlg=$('#dlg');
+$$('#rgal button').forEach(b=>b.addEventListener('click',()=>{$('#dimg').src=`img/r${b.dataset.i}.jpg`;try{dlg.showModal()}catch(e){}}));
+$('#dclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* batch table */
+const B=[['A',8.5,8.0,5.0,7.0],['B',8.0,7.5,3.5,6.5],['C',6.5,8.0,4.5,6.5],['D',6.0,8.0,5.0,6.5],['E',6.0,7.0,4.5,6.0],['F',6.0,8.0,4.0,6.0],['G',5.5,8.0,4.5,6.0],['H',6.0,6.5,4.5,5.5],['I',4.5,4.0,4.5,4.5],['J',4.5,4.0,4.0,4.0],['K',6.0,4.5,2.0,4.0],['L',5.0,5.0,2.5,4.0]];
+const cols=['Overall','Listening','Reading','Writing'],ci={Listening:1,Reading:2,Writing:3,Overall:4};
+let sk='Overall';
+const drawB=()=>{const r=[...B].sort((a,b)=>b[ci[sk]]-a[ci[sk]]||a[0].localeCompare(b[0]));
+ $('#bt tbody').innerHTML=r.map(x=>`<tr class="${x[4]>=6.5?'hi':''}"><td>Student ${x[0]}</td>${x.slice(1).map((v,j)=>`<td style="${j+1===ci[sk]?'font-weight:700':''}">${v.toFixed(1)}</td>`).join('')}</tr>`).join('');
+ $('#sortc').innerHTML='<span class="small mut" style="align-self:center">Sort by</span>'+cols.map(c=>`<button class="chip" type="button" aria-pressed="${c===sk}" data-c="${c}">${c}</button>`).join('');
+ $$('#sortc .chip').forEach(b=>b.addEventListener('click',()=>{sk=b.dataset.c;drawB()}))};
+drawB();
+
+/* pricing */
+const P=[{n:'Starter',d:'English / IELTS school, up to ~150 students',one:450000,s:250000,g:200000,m:15000},
+{n:'Standard',d:'One branch, up to ~500 students',one:750000,s:400000,g:350000,m:25000,tag:'Most popular'},
+{n:'Multi-branch',d:'Institute chains, up to 3 branches',one:1200000,s:600000,g:600000,m:40000,multi:1}];
+let pi=1,br=3,showP=false;
+const f=n=>'LKR '+n.toLocaleString('en-US');
+const drawP=()=>{
+ $('#pks').innerHTML=P.map((p,i)=>{const ex=p.multi?Math.max(0,br-3)*150000:0,bl=showP?'':'blur';
+ return `<div class="pk" data-i="${i}" ${i===1?'style="border-color:var(--lime);box-shadow:0 0 0 3px var(--lime)"':''}>${p.tag?`<span class="pill" style="position:absolute;top:16px;right:16px">${p.tag}</span>`:''}<b class="gs" style="font-size:24px">${p.n}</b><span class="small mut">${p.d}</span>
+ <span class="small mut" style="margin-top:12px">One-time</span><span class="p ${bl}">${f(p.one+ex)}</span>
+ ${p.multi?`<div class="step"><span class="small mut">Branches</span><button type="button" data-b="-1" aria-label="Fewer branches">−</button><b style="width:24px;text-align:center">${br}</b><button type="button" data-b="1" aria-label="More branches">+</button><span class="small mut">+150,000 each after 3</span></div>`:'<div style="height:44px"></div>'}
+ <div class="rows">${[['On signing',p.s],['At go-live',p.g+ex],['Monthly fee',p.m]].map(([l,v])=>`<div><span>${l}</span><b class="${bl}">${f(v)}</b></div>`).join('')}</div></div>`}).join('');
+ $$('#pks [data-b]').forEach(b=>b.addEventListener('click',()=>{br=Math.min(10,Math.max(3,br+ +b.dataset.b));drawP()}));
+ $('#pt').textContent=showP?'Hide prices':'Show prices';$('#pt').setAttribute('aria-pressed',showP)};
+$('#pt').addEventListener('click',()=>{showP=!showP;drawP()});
+drawP();
+
+/* ===== Markly lesson ===== */
+const vlesson=(el,k,onNav)=>{el.innerHTML=`<div class="vl">${svg(k)}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px;flex-wrap:wrap"><div class="vdots">${VL.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div><span class="small" style="color:#555">Step ${k+1} of ${VL.length}</span></div><b style="display:block;margin-top:8px;font-size:17px">${VL[k][0]}</b><p style="font-size:15px;color:#333">${VL[k][1]}</p><div style="display:flex;gap:8px;margin-top:12px"><button class="ltab" type="button" data-n="-1" ${k===0?'disabled':''}>← Back</button><button class="ltab" type="button" data-n="1" aria-selected="true" ${k===VL.length-1?'disabled':''}>Next →</button></div>`;
+ el.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>onNav(k+ +b.dataset.n)))};
+
+let vk=0,vt=null;
+const big=k=>{vk=Math.max(0,Math.min(VL.length-1,k));vlesson($('#vbig'),vk,big)};big(0);
+$('#vplay').addEventListener('click',()=>{clearInterval(vt);big(0);let i=0;vt=setInterval(()=>{i++;if(i>=VL.length){clearInterval(vt);return}big(i)},2200)});
+
+/* lesson tabs */
+const LT=['Notes','Visual lesson','Practice','Flashcards','Past paper Qs'];
+let lt=2,lk=0,timer=null,sec=0,fi=0;
+const FC=[['Enzyme','A biological catalyst that speeds up a reaction without being used up.'],['Active site','The part of an enzyme where the substrate binds.'],['Denaturation','A permanent change to the active site shape, caused by high temperature or extreme pH.'],['Optimum temperature','The temperature at which an enzyme works fastest — about 37 °C in humans.']];
+const stopT=()=>{clearInterval(timer);timer=null};
+const startT=()=>{stopT();sec=0;const t=()=>{const el=$('#tm');if(!el){stopT();return}const c=sec<45?'#16A34A':sec<90?'#F59E0B':'#DC2626';el.innerHTML=`<i style="background:${c}"></i>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;sec++};t();timer=setInterval(t,1000)};
+const pane=()=>{const p=$('#pane');stopT();
+ $('#ltabs').innerHTML=LT.map((n,i)=>`<button class="ltab" role="tab" type="button" aria-selected="${i===lt}" data-t="${i}">${n}</button>`).join('');
+ $$('#ltabs .ltab').forEach(b=>b.addEventListener('click',()=>{lt=+b.dataset.t;pane()}));
+ if(lt===0)p.innerHTML=`<h3 style="font-size:18px;margin-bottom:8px">Enzymes are biological catalysts</h3><p style="font-size:15px;color:#333">Enzymes are proteins that speed up chemical reactions in living things. Each enzyme has an <b>active site</b> with a specific shape. Only substrates with a complementary shape can bind.</p><ul style="font-size:15px;color:#333;padding-left:18px"><li>Amylase breaks down starch into maltose.</li><li>Protease breaks down proteins into amino acids.</li><li>Lipase breaks down lipids into fatty acids and glycerol.</li></ul><p style="font-size:15px;color:#333">High temperatures and extreme pH change the active site's shape. This is called <b>denaturation</b>.</p>`;
+ if(lt===1)vlesson(p,lk,k=>{lk=Math.max(0,Math.min(VL.length-1,k));pane()});
+ if(lt===2){p.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:13px;color:#555"><span>Question 1 of 3 · Multiple choice · instant</span><span class="tim" id="tm"></span></div>
+<p style="font-weight:700;margin:8px 0">Which enzyme breaks down starch?</p>
+<div id="mcq">${['Lipase','Amylase','Protease','Maltase'].map(o=>`<button class="opt" type="button">${o}</button>`).join('')}</div><div class="fb" id="fb1"></div>
+<p style="font-size:13px;color:#555;margin-top:16px">Question 2 of 3 · Fill the blank · instant</p>
+<p style="font-weight:700;margin:6px 0">Above the optimum temperature, the enzyme is <input class="blank" id="blank" aria-label="Your answer" autocomplete="off">. <button class="xbtn" type="button" id="chk" style="margin-left:6px">Check</button></p><div class="fb" id="fb2"></div>
+<p style="font-size:13px;color:#555;margin-top:16px">Question 3 of 3 · Short answer · AI-marked</p>
+<p style="font-weight:700;margin:6px 0">Explain why the rate of reaction falls above 40 °C.</p>
+<div style="font-size:14px;background:#F9FAFB;border-radius:8px;padding:8px 12px;color:#333">"The enzyme gets denatured so it can't work."</div>
+<button class="xbtn" type="button" id="ai" style="margin:8px 0 0">Mark with AI</button><div class="fb" id="fb3" style="background:#FFFBEB"><b style="background:#FEF3C7;color:#92400E;padding:1px 8px;border-radius:4px">2/3</b> Correct idea. For full marks, say the active site changes shape so the substrate no longer fits. <span style="color:#666">(sample feedback)</span></div>`;
+  startT();
+  $$('#mcq .opt').forEach(b=>b.addEventListener('click',()=>{const ok=b.textContent==='Amylase';$$('#mcq .opt').forEach(x=>{x.classList.remove('ok','no');if(x.textContent==='Amylase')x.classList.add('ok')});if(!ok)b.classList.add('no');const fb=$('#fb1');fb.className='fb show '+(ok?'ok':'no');fb.textContent=ok?'✓ Correct · 1/1 — amylase is made in the salivary glands and pancreas.':'✗ Not quite — amylase breaks down starch into maltose.'}));
+  const chk=()=>{const v=$('#blank').value.trim().toLowerCase(),ok=/^denatur(ed|es)?$/.test(v),fb=$('#fb2');fb.className='fb show '+(ok?'ok':'no');fb.textContent=ok?'✓ Correct · 1/1':'✗ The answer is "denatured" — the active site changes shape.'};
+  $('#chk').addEventListener('click',chk);$('#blank').addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
+  $('#ai').addEventListener('click',()=>$('#fb3').classList.add('show'))}
+ if(lt===3){p.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:13px;color:#555;margin-bottom:8px"><span>Card ${fi+1} of ${FC.length}</span><span>Tap to flip</span></div><button class="fc" type="button" id="fc" style="position:relative" aria-label="Flip card"><div class="f f1"><span style="font-size:12px;opacity:.8">Term</span><b class="gs" style="font-size:28px">${FC[fi][0]}</b></div><div class="f f2"><span style="font-size:12px;color:#555">Meaning</span><span style="font-size:17px">${FC[fi][1]}</span></div></button><div style="display:flex;gap:8px;margin-top:12px"><button class="ltab" type="button" id="fp" ${fi===0?'disabled':''}>← Prev</button><button class="ltab" type="button" id="fn" aria-selected="true" ${fi===FC.length-1?'disabled':''}>Next →</button></div>`;
+  $('#fc').addEventListener('click',()=>$('#fc').classList.toggle('on'));
+  $('#fp').addEventListener('click',()=>{fi--;pane()});$('#fn').addEventListener('click',()=>{fi++;pane()})}
+ if(lt===4)p.innerHTML=`<p style="font-size:13px;color:#555">Past paper style question · Paper 1</p><p style="font-weight:700;margin:6px 0 12px">An investigation measured the time for amylase to break down starch at different temperatures. Describe and explain the results.</p><div class="ans ok" style="display:block"><b>Mark scheme points</b><ul style="margin:6px 0 0;padding-left:18px;font-size:14px"><li>Rate increases up to the optimum</li><li>More collisions as particles gain kinetic energy</li><li>Rate falls above the optimum</li><li>Active site changes shape / enzyme denatured</li></ul></div><p class="small" style="color:#666;margin-top:12px">Teachers upload past paper PDFs; questions are linked to each lesson.</p>`;
+};
+pane();
+
+/* question types */
+const QT=[['Multiple choice','i'],['Multi-select','i'],['True / false','i'],['Fill the blank','i'],['Calculation','i'],['Short answer','a'],['Long answer','s']];
+const qc={i:['Instant','var(--teal)'],a:['AI-marked','var(--amber)'],s:['Self-marked','#777']};
+$('#qt').innerHTML=QT.map(([n,k])=>`<div><small style="color:${qc[k][1]}">${qc[k][0]}</small>${n}</div>`).join('')+`<div style="border-style:dashed;color:var(--mut);font-weight:500;grid-column:span 2;display:flex;align-items:center">+ three more types in the question builder</div>`;
+
+/* parent */
+$('#par').innerHTML=[['Cells',100,'Done'],['Enzymes',60,'60%'],['Nutrition',25,'25%'],['Transport',0,'—']].map(([n,w,l])=>`<div class="prog"><span>${n}</span><div class="track"><div style="width:0" data-w="${w}"></div></div><b style="text-align:right">${l}</b></div>`).join('');
+io.observe($('#par'));
+}
+</script>
+</body>
+</html>
