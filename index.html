@@ -9,16 +9,16 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- Share preview (WhatsApp, Facebook, LinkedIn, X). Change SITE_URL to your live link. -->
+<!-- Share preview (WhatsApp, Facebook, LinkedIn, X). Change https://coreframe-education.onrender.com to your live link. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="COREFRAME Education Systems — tested with real classes">
 <meta property="og:description" content="IELTS / General English exam platform and Markly for Cambridge & Edexcel. Instant marking, AI feedback, visual lessons.">
-<meta property="og:image" content="SITE_URL/og-image.png">
+<meta property="og:image" content="https://coreframe-education.onrender.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="SITE_URL/">
+<meta property="og:url" content="https://coreframe-education.onrender.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="SITE_URL/og-image.png">
+<meta name="twitter:image" content="https://coreframe-education.onrender.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -306,14 +306,46 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 .dark .note{color:#B9B5A8}
 .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- mobile fixes (last, so they win) ---- */
+.ts{display:none}
+@media(max-width:700px){.tl{display:none}.ts{display:inline}.tab{white-space:nowrap}}
+@media(max-width:900px){
+ .demo{grid-template-columns:1fr}
+ .dsteps{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory}
+ .dstep{flex:0 0 190px;scroll-snap-align:start}
+ .mb{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .top .in{gap:8px;padding-top:8px}
+ .logo,.top img{height:18px!important}
+ .tab{font-size:14px;padding:0 10px}
+ .guide{font-size:13px}
+ .stats{gap:12px}.stat b{font-size:28px}.stat span{font-size:12px}
+ .mbg{grid-template-columns:1fr;height:420px}.mbs{display:none}
+ .mbtools{grid-template-columns:1fr 1fr}.tool span{display:none}.tool{padding:10px 12px}.tool b{font-size:14px}
+ #exc{grid-template-columns:1fr!important}
+ .card[style*="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)"]{grid-template-columns:1fr!important}
+ #bt th,#bt td{padding:8px 4px;font-size:13px}
+ .cov th,.cov td{padding:8px 4px;font-size:12px}.cov .live{font-size:11px;padding:2px 4px;white-space:normal;display:inline-block}
+ .ps{height:360px}.ps .f{padding:20px}
+ .rs{height:600px;font-size:14px}
+ .rs .stats,.rs .three{margin:-40px 12px 0;gap:6px}.rs .stt em{font-size:20px}
+ .rs .crit{grid-template-columns:110px minmax(0,1fr) 30px}
+ .rs .pg{padding:12px}
+ .rs .ar{grid-template-columns:20px minmax(0,1fr) auto}.rs .ar>span:last-child{grid-column:2/4}
+ .pk{min-height:0}
+ .foot{flex-direction:column;align-items:flex-start}.foot>div:last-child{text-align:left!important}
+ h1{font-size:clamp(32px,9vw,44px)}
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
-<a href="https://coreframe.agency" target="_blank" rel="noopener" aria-label="COREFRAME website"><img src="brand/logo-white.png" alt="coreframe." style="height:22px;width:auto"></a>
+<a href="https://coreframe.agency" target="_blank" rel="noopener" aria-label="COREFRAME website"><img src="brand-logo-white.png" alt="coreframe." style="height:22px;width:auto"></a>
 <nav class="tabs" role="tablist">
-<button class="tab" role="tab" id="t-ielts" aria-controls="ielts" aria-selected="true" data-v="ielts">IELTS / General English</button>
-<button class="tab" role="tab" id="t-markly" aria-controls="markly" aria-selected="false" data-v="markly">Cambridge &amp; Edexcel</button>
+<button class="tab" role="tab" id="t-ielts" aria-controls="ielts" aria-selected="true" data-v="ielts"><span class="tl">IELTS / General English</span><span class="ts">IELTS / English</span></button>
+<button class="tab" role="tab" id="t-markly" aria-controls="markly" aria-selected="false" data-v="markly"><span class="tl">Cambridge &amp; Edexcel</span><span class="ts">Cambridge / Edexcel</span></button>
 </nav>
 <a class="call" href="https://coreframe.agency" target="_blank" rel="noopener" style="color:var(--bg);text-decoration:none;font-weight:600">coreframe.agency ↗</a><div class="call">072 154 2069</div>
 </div></header>
@@ -334,7 +366,7 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 <div class="stat"><b>Apr 2026</b><span class="mut">Live with real students since</span></div>
 </div>
 </div>
-<figure style="margin:0"><img src="img/lab.jpg" alt="A full class sitting a timed writing test on the system" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="small mut" style="margin-top:8px">A full class sitting a timed writing test on the system.</figcaption></figure>
+<figure style="margin:0"><img src="img-lab.jpg" alt="A full class sitting a timed writing test on the system" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="small mut" style="margin-top:8px">A full class sitting a timed writing test on the system.</figcaption></figure>
 </div></div>
 
 <div class="band" style="padding-top:0"><div class="in">
@@ -410,10 +442,10 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 <div class="lbl">Tested in real classrooms</div>
 <h2 style="margin-bottom:24px">Not a demo. Whole classes sit timed exams on it.</h2>
 <div class="shots" id="shots" tabindex="0" aria-label="Class photos">
-<figure><img src="img/class.jpg" alt="Teacher-led class session"><figcaption>Teacher-led class session</figcaption></figure>
-<figure><img src="img/reading.jpg" alt="Student on a reading test"><figcaption>Reading test</figcaption></figure>
-<figure><img src="img/focus.jpg" alt="Student focused on a timed test"><figcaption>Timed practice</figcaption></figure>
-<figure><img src="img/writing.jpg" alt="Student writing a task on the system"><figcaption>Writing task</figcaption></figure>
+<figure><img src="img-class.jpg" alt="Teacher-led class session"><figcaption>Teacher-led class session</figcaption></figure>
+<figure><img src="img-reading.jpg" alt="Student on a reading test"><figcaption>Reading test</figcaption></figure>
+<figure><img src="img-focus.jpg" alt="Student focused on a timed test"><figcaption>Timed practice</figcaption></figure>
+<figure><img src="img-writing.jpg" alt="Student writing a task on the system"><figcaption>Writing task</figcaption></figure>
 </div>
 <div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost" type="button" data-sc="-1" aria-label="Previous photo">←</button><button class="btn ghost" type="button" data-sc="1" aria-label="Next photo">→</button></div>
 <div class="grid g4" style="margin-top:48px">
@@ -529,7 +561,7 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 <div><div class="lbl">Coverage</div>
 <div class="card scroll" style="padding:8px 16px"><table class="cov"><thead><tr><th style="text-align:left">Board</th><th>Primary</th><th>Checkpoint</th><th>IGCSE</th><th>A Level</th></tr></thead>
 <tbody><tr><td style="text-align:left;font-weight:600">Cambridge</td><td>○</td><td>○</td><td>○</td><td>○</td></tr>
-<tr><td style="text-align:left;font-weight:600">Edexcel</td><td>○</td><td>—</td><td><span class="live">Live · Y10 Biology</span></td><td>○</td></tr></tbody></table></div>
+<tr><td style="text-align:left;font-weight:600">Edexcel</td><td>○</td><td>—</td><td><span class="live">Live · Y10 Bio</span></td><td>○</td></tr></tbody></table></div>
 <p class="note">○ Rolling out. Pilot schools help choose the next subjects to open.</p></div>
 <div class="win mk"><div class="wbar"><i></i><i></i><i></i><span>Parent view</span></div><div class="wbody">
 <b>Student · Year 10 Biology</b><div id="par" style="margin-top:8px"></div>
@@ -557,7 +589,7 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 </main>
 
 <footer class="band"><div class="in foot">
-<div><a href="https://coreframe.agency" target="_blank" rel="noopener" aria-label="COREFRAME website"><img src="brand/logo-dark.png" alt="coreframe." style="height:32px;width:auto"></a><p class="small mut" style="margin-top:8px">Systems / Strategy / Design</p><a class="btn" href="https://coreframe.agency" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;margin-top:16px;text-decoration:none">See more of our work at coreframe.agency →</a></div>
+<div><a href="https://coreframe.agency" target="_blank" rel="noopener" aria-label="COREFRAME website"><img src="brand-logo-dark.png" alt="coreframe." style="height:32px;width:auto"></a><p class="small mut" style="margin-top:8px">Systems / Strategy / Design</p><a class="btn" href="https://coreframe.agency" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;margin-top:16px;text-decoration:none">See more of our work at coreframe.agency →</a></div>
 <div style="text-align:right"><p class="small mut">Book a demo — call or WhatsApp</p><p class="gs" style="font-size:32px">072 154 2069</p></div>
 </div></footer>
 
@@ -603,9 +635,9 @@ const flips=(el,arr)=>{el.innerHTML=arr.map(([ic,p,d,s,sd,vis])=>`<button class=
 const bar=(n,v,mx,c)=>`<div style="display:grid;grid-template-columns:90px minmax(0,1fr) 32px;gap:8px;align-items:center;margin:5px 0"><span>${n}</span><div style="height:8px;background:#eee;border-radius:4px"><div style="height:8px;width:${v/mx*100}%;background:${c};border-radius:4px"></div></div><b style="text-align:right">${v}</b></div>`;
 flips($('#psg'),[
 ['clock','Marking takes days.','Teachers lose their evenings to stacks of papers.','Marked in seconds.','Score, band and every answer explained.',`<div class="pad"><div style="display:flex;justify-content:space-between"><b>Reading · Test 4</b><b class="gs" style="font-size:18px">31/40 · Band 7.0</b></div><div class="ans ok" style="margin-top:8px">✓ Q12 · True</div><div class="ans no" style="margin-top:6px">✗ Q13 · Correct: town hall — paragraph C</div><div class="ans ok" style="margin-top:6px">✓ Q14 · Not Given</div></div>`],
-['paper','Students practise on paper.','The real IELTS is on a computer. Exam day is their first try.','The real computer-based format.','Timer, question navigator and auto-submit.',`<img src="img/test.jpg" alt="Live reading test screen">`],
+['paper','Students practise on paper.','The real IELTS is on a computer. Exam day is their first try.','The real computer-based format.','Timer, question navigator and auto-submit.',`<img src="img-test.jpg" alt="Live reading test screen">`],
 ['late','Feedback comes too late.','By the time an essay is marked, the student has moved on.','AI feedback the same day.','A band for every criterion, plus model answers.',`<div class="pad"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><b>Writing Task 2</b><b class="gs" style="font-size:18px">Band 6.0</b></div>${bar('Task',6.0,9,'#0B0B0B')}${bar('Coherence',6.5,9,'#0B0B0B')}${bar('Vocabulary',6.0,9,'#0B0B0B')}${bar('Grammar',5.5,9,'#0B0B0B')}<span style="color:#666;font-size:11px">Sample marks</span></div>`],
-['lost','Progress is invisible.','Bands sit in notebooks, spreadsheets and WhatsApp groups.','Every band, in one place.','From placement to the final exam.',`<img src="img/exams.jpg" alt="Exams tab on the live system">`]]);
+['lost','Progress is invisible.','Bands sit in notebooks, spreadsheets and WhatsApp groups.','Every band, in one place.','From placement to the final exam.',`<img src="img-exams.jpg" alt="Exams tab on the live system">`]]);
 flips($('#psm'),[
 ['scatter','Material is scattered.','Notes, tutes, past papers and photos of the board, all in different places.','Every lesson, five ways.','Notes, visual lesson, practice, flashcards and past paper questions together.',`<div class="pad"><b>Enzymes · Unit 3</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${['Notes','Visual lesson','Practice','Flashcards','Past paper Qs'].map((t,i)=>`<span style="padding:6px 10px;border-radius:6px;font-weight:600;${i===1?'background:#245E55;color:#fff':'background:#F3F4F6'}">${t}</span>`).join('')}</div><div style="margin-top:12px;height:6px;background:#E5E7EB;border-radius:3px"><div style="width:60%;height:6px;background:#245E55;border-radius:3px"></div></div><span style="color:#666;font-size:11px">60% of lesson done</span></div>`],
 ['clock','Practice is marked late.','Teachers can\'t mark every attempt. The lesson moves on.','Marked as they answer.','Objective questions instantly; short answers by AI with a line of feedback.',`<div class="pad"><div style="color:#555">Short answer · AI-marked</div><b>Why does the rate fall above 40 °C?</b><div style="background:#F9FAFB;border-radius:6px;padding:6px 8px;margin:6px 0">"The enzyme gets denatured."</div><div style="background:#FFFBEB;border-radius:6px;padding:6px 8px"><b style="background:#FEF3C7;color:#92400E;padding:0 6px;border-radius:3px">2/3</b> Say the active site changes shape.</div><span style="color:#666;font-size:11px">Sample feedback</span></div>`],
@@ -710,9 +742,9 @@ $$('#mbtools .tool').forEach(b=>b.addEventListener('click',()=>act[b.dataset.t](
 $$('[data-sc]').forEach(b=>b.addEventListener('click',()=>$('#shots').scrollBy({left:+b.dataset.sc*400,behavior:'smooth'})));
 
 /* results gallery */
-$('#rgal').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-i="${i}" aria-label="Enlarge result ${i}"><img src="img/r${i}.jpg" alt="Official IELTS result ${i}, name hidden" loading="lazy"></button>`).join('');
+$('#rgal').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-i="${i}" aria-label="Enlarge result ${i}"><img src="img-r${i}.jpg" alt="Official IELTS result ${i}, name hidden" loading="lazy"></button>`).join('');
 const dlg=$('#dlg');
-$$('#rgal button').forEach(b=>b.addEventListener('click',()=>{$('#dimg').src=`img/r${b.dataset.i}.jpg`;try{dlg.showModal()}catch(e){}}));
+$$('#rgal button').forEach(b=>b.addEventListener('click',()=>{$('#dimg').src=`img-r${b.dataset.i}.jpg`;try{dlg.showModal()}catch(e){}}));
 $('#dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
